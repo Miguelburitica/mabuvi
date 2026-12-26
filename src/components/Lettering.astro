@@ -1,0 +1,27 @@
+---
+import { layoutLetters } from "@/utils/glyphs";
+
+type Props = {
+  /** Any combination of the letters in "mabuvi" */
+  text: string;
+  /** Width of the drawing area in grid units; defaults to the text's own */
+  boxWidth?: number;
+  class?: string;
+};
+
+const { text, boxWidth, class: className } = Astro.props;
+const { letters, width } = layoutLetters(text);
+---
+
+<svg
+  aria-hidden="true"
+  viewBox={`0 -62 ${boxWidth ?? width} 162`}
+  fill="currentColor"
+  class={className}
+>
+  {
+    letters.map(({ d, x }) => (
+      <path d={d} fill-rule="evenodd" transform={`translate(${x} 0)`} />
+    ))
+  }
+</svg>

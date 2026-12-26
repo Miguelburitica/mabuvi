@@ -1,0 +1,61 @@
+/* Register design tokens for Tailwind v4 */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-app: var(--font-schibsted-grotesk);
+  --font-label: var(--font-schibsted-grotesk);
+  --font-mono: var(--font-google-sans-code);
+}
+
+:root,
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #14201b;
+  --accent: #0b5c45;
+  --accent-foreground: #ffffff;
+  --muted: #e6ebe8;
+  --muted-foreground: #4d5a54;
+  --border: #d3dad6;
+  --vi-ground: #14201b;
+}
+
+[data-theme="dark"] {
+  --background: #0d1411;
+  --foreground: #e9efec;
+  --accent: #f7b801;
+  --accent-foreground: #0d1411;
+  --muted: #22302a;
+  --muted-foreground: #a5b3ac;
+  --border: #2b3a33;
+  --vi-ground: #263830;
+}
+
+/* One colour per topic, shared by the home tiles, cards and post headers.
+   Follow --glyph for the drawn letters and --ink for text. */
+.topic-ma {
+  --ground: #f7b801;
+  --glyph: #14201b;
+  --ink: #14201b;
+}
+.topic-bu {
+  --ground: #0b5c45;
+  --glyph: #f7b801;
+  --ink: #ffffff;
+}
+.topic-vi {
+  --ground: var(--vi-ground);
+  --glyph: #ffffff;
+  --ink: #ffffff;
+}
+.tile {
+  background: var(--ground);
+  color: var(--glyph);
+}
+.tile-text {
+  color: var(--ink);
+}

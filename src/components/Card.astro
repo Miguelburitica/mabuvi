@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getTopic } from "@/topics";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { slugifyAll } from "@/utils/slugify";
+import { toTransitionName } from "@/utils/toTransitionName";
+import Datetime from "./Datetime.astro";
+import Lettering from "./Lettering.astro";
+
+type Props = {
+  variant?: "h2" | "h3";
+} & CollectionEntry<"posts">;
+
+const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+
+const { title, description, ...props } = data;
+const topic = getTopic(slugifyAll(data.tags));
+---
+
+<li>
+  <a
+    href={getPostUrl(id, filePath, Astro.currentLocale)}
+    class="group grid grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-x-5 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-7"
+  >
+    <span class={`topic-${topic.syllable} tile flex items-end p-3 pt-4 sm:p-4`}>
+      <Lettering text={topic.syllable} boxWidth={268} class="w-full" />
+    </span>
+    <span class="block">
+      <Heading
+        transition:name={toTransitionName(id)}
+        class="text-xl leading-tight font-semibold tracking-tight underline-offset-4 group-hover:underline sm:text-2xl"
+      >
+        {title}
+      </Heading>
+      <span class="mt-1.5 block leading-snug">{description}</span>
+      <Datetime {...props} class="text-muted-foreground mt-1.5" />
+    </span>
+  </a>
+</li>
