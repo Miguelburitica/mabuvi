@@ -2,7 +2,7 @@
 
 El blog profesional de Miguel Buriticá: tecnología y desarrollo agéntico, temas de harness y diseño de pipelines de agentes.
 
-**[mabuvi.vercel.app](https://mabuvi.vercel.app/)**
+**[miguelburitica.github.io/mabuvi](https://miguelburitica.github.io/mabuvi/)**
 
 ## El diseño
 
@@ -38,7 +38,11 @@ Copia `src/content/posts/_plantilla.md` con otro nombre, sin el guion bajo inici
 | `pnpm build`   | Revisa tipos, compila y genera el buscador |
 | `pnpm preview` | Muestra el resultado de `pnpm build`       |
 
-Cada push a `main` se publica solo en Vercel.
+## Publicación
+
+Cada push a `main` se publica solo en GitHub Pages (`.github/workflows/pages.yml`).
+
+El sitio también está listo para Vercel, sin configuración extra: al importar el repo usa `mabuvi.vercel.app` como dirección. Si lo pasas a Vercel, borra `pages.yml` para no tener dos copias en línea.
 
 ## Créditos
 

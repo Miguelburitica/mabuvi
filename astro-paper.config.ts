@@ -2,7 +2,8 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://mabuvi.vercel.app/",
+    // GitHub Pages sets SITE_URL in .github/workflows/pages.yml
+    url: process.env.SITE_URL ?? "https://mabuvi.vercel.app/",
     title: "mabuvi",
     description:
       "Tecnología y desarrollo agéntico, temas de harness y diseño de pipelines de agentes.",
