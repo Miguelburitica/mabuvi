@@ -12,7 +12,7 @@ const COLORS: Record<
 > = {
   ma: { ground: "#ff9f80", glyph: "#0c3d49", ink: "#0b2a32" },
   bu: { ground: "#0f4c5a", glyph: "#ff9f80", ink: "#ffffff" },
-  vi: { ground: "#dbe8ea", glyph: "#0c3d49", ink: "#0b2a32" },
+  vi: { ground: "#14323b", glyph: "#dbe8ea", ink: "#ffffff" },
 };
 
 async function loadFont(weight: number, requestUrl: URL) {

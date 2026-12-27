@@ -16,14 +16,16 @@ El nombre se parte en tres sílabas y cada una es un tema del blog. Un post toma
 
 Un post sin ninguna de esas etiquetas usa la primera sílaba.
 
-| Qué cambiar                          | Dónde                        |
-| :----------------------------------- | :--------------------------- |
-| Título, URL, redes y opciones        | `astro-paper.config.ts`      |
-| Temas y sus descripciones            | `src/topics.ts`              |
-| Colores                              | `src/styles/theme.css`       |
-| Colores de las imágenes al compartir | `src/utils/renderOgImage.ts` |
-| Letras del logo                      | `src/utils/glyphs.ts`        |
-| Texto de "Sobre mí"                  | `src/content/pages/about.md` |
+| Qué cambiar                          | Dónde                                                                      |
+| :----------------------------------- | :------------------------------------------------------------------------- |
+| Título, URL, redes y opciones        | `astro-paper.config.ts`                                                    |
+| Temas y sus descripciones            | `src/topics.ts`                                                            |
+| Colores                              | `src/styles/theme.css`                                                     |
+| Transiciones entre páginas           | clases `vt-*` en `src/styles/global.css` y `src/utils/toTransitionName.ts` |
+| Siempre oscuro o con botón de tema   | `lightAndDarkMode` en `astro-paper.config.ts`                              |
+| Colores de las imágenes al compartir | `src/utils/renderOgImage.ts`                                               |
+| Letras del logo                      | `src/utils/glyphs.ts`                                                      |
+| Texto de "Sobre mí"                  | `src/content/pages/about.md`                                               |
 
 ## Escribir un post
 

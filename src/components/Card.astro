@@ -3,7 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import { getTopic } from "@/topics";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { slugifyAll } from "@/utils/slugify";
-import { toTransitionName } from "@/utils/toTransitionName";
+import { getPostTransition } from "@/utils/toTransitionName";
 import Datetime from "./Datetime.astro";
 import Lettering from "./Lettering.astro";
 
@@ -15,6 +15,7 @@ const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
 const { title, description, ...props } = data;
 const topic = getTopic(slugifyAll(data.tags));
+const transition = getPostTransition(id);
 ---
 
 <li>
@@ -22,13 +23,23 @@ const topic = getTopic(slugifyAll(data.tags));
     href={getPostUrl(id, filePath, Astro.currentLocale)}
     class="group grid grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-x-5 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-7"
   >
-    <span class={`topic-${topic.syllable} tile flex items-end p-3 pt-4 sm:p-4`}>
-      <Lettering text={topic.syllable} boxWidth={268} class="w-full" />
+    <span
+      class={`topic-${topic.syllable} relative isolate flex items-end p-3 pt-4 sm:p-4`}
+    >
+      <span
+        class="tile vt-tile absolute inset-0 -z-10"
+        style={{ viewTransitionName: transition.tile }}></span>
+      <Lettering
+        text={topic.syllable}
+        boxWidth={268}
+        transitionName={transition.syllable}
+        class="text-(--glyph)"
+      />
     </span>
     <span class="block">
       <Heading
-        transition:name={toTransitionName(id)}
-        class="text-xl leading-tight font-semibold tracking-tight underline-offset-4 group-hover:underline sm:text-2xl"
+        transition:name={transition.title}
+        class="vt-text w-fit text-xl leading-tight font-semibold tracking-tight underline-offset-4 group-hover:underline sm:text-2xl"
       >
         {title}
       </Heading>

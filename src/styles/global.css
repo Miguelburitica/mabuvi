@@ -37,3 +37,30 @@
 :target {
   scroll-margin-block: 1rem;
 }
+
+/* Page transitions. Astro's <ClientRouter /> runs them and turns them off for
+   people who prefer reduced motion; these classes set how each piece moves. */
+.vt-tile {
+  view-transition-class: tile;
+}
+.vt-text {
+  view-transition-class: text;
+}
+::view-transition-group(.tile),
+::view-transition-group(.text) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* A flat colour can stretch, so it fills its box all the way */
+::view-transition-old(.tile),
+::view-transition-new(.tile) {
+  height: 100%;
+}
+
+/* The rest of the post header waits until its background has arrived */
+.vt-late {
+  view-transition-class: late;
+}
+::view-transition-new(.late) {
+  animation-delay: 0.25s;
+}

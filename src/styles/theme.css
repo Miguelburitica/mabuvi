@@ -14,6 +14,7 @@
 
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #0b2a32;
   --accent: #0f5c6d;
@@ -24,6 +25,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --background: #081d23;
   --foreground: #e6f0f2;
   --accent: #ff9f80;
@@ -46,9 +48,9 @@
   --ink: #ffffff;
 }
 .topic-vi {
-  --ground: #dbe8ea;
-  --glyph: #0c3d49;
-  --ink: #0b2a32;
+  --ground: #14323b;
+  --glyph: #dbe8ea;
+  --ink: #ffffff;
 }
 .tile {
   background: var(--ground);
