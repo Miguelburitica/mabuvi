@@ -15,42 +15,40 @@
 :root,
 [data-theme="light"] {
   --background: #ffffff;
-  --foreground: #14201b;
-  --accent: #0b5c45;
+  --foreground: #0b2a32;
+  --accent: #0f5c6d;
   --accent-foreground: #ffffff;
-  --muted: #e6ebe8;
-  --muted-foreground: #4d5a54;
-  --border: #d3dad6;
-  --vi-ground: #14201b;
+  --muted: #e4edef;
+  --muted-foreground: #4a6169;
+  --border: #cfdde0;
 }
 
 [data-theme="dark"] {
-  --background: #0d1411;
-  --foreground: #e9efec;
-  --accent: #f7b801;
-  --accent-foreground: #0d1411;
-  --muted: #22302a;
-  --muted-foreground: #a5b3ac;
-  --border: #2b3a33;
-  --vi-ground: #263830;
+  --background: #081d23;
+  --foreground: #e6f0f2;
+  --accent: #ff9f80;
+  --accent-foreground: #081d23;
+  --muted: #17343c;
+  --muted-foreground: #9fb6bc;
+  --border: #21434c;
 }
 
 /* One colour per topic, shared by the home tiles, cards and post headers.
    Follow --glyph for the drawn letters and --ink for text. */
 .topic-ma {
-  --ground: #f7b801;
-  --glyph: #14201b;
-  --ink: #14201b;
+  --ground: #ff9f80;
+  --glyph: #0c3d49;
+  --ink: #0b2a32;
 }
 .topic-bu {
-  --ground: #0b5c45;
-  --glyph: #f7b801;
+  --ground: #0f4c5a;
+  --glyph: #ff9f80;
   --ink: #ffffff;
 }
 .topic-vi {
-  --ground: var(--vi-ground);
-  --glyph: #ffffff;
-  --ink: #ffffff;
+  --ground: #dbe8ea;
+  --glyph: #0c3d49;
+  --ink: #0b2a32;
 }
 .tile {
   background: var(--ground);

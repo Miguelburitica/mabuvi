@@ -10,9 +10,9 @@ const COLORS: Record<
   Topic["syllable"],
   { ground: string; glyph: string; ink: string }
 > = {
-  ma: { ground: "#f7b801", glyph: "#14201b", ink: "#14201b" },
-  bu: { ground: "#0b5c45", glyph: "#f7b801", ink: "#ffffff" },
-  vi: { ground: "#14201b", glyph: "#ffffff", ink: "#ffffff" },
+  ma: { ground: "#ff9f80", glyph: "#0c3d49", ink: "#0b2a32" },
+  bu: { ground: "#0f4c5a", glyph: "#ff9f80", ink: "#ffffff" },
+  vi: { ground: "#dbe8ea", glyph: "#0c3d49", ink: "#0b2a32" },
 };
 
 async function loadFont(weight: number, requestUrl: URL) {

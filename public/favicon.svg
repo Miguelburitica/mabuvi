@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#f7b801" />
+  <rect width="32" height="32" rx="6" fill="#ff9f80" />
   <path
-    fill="#14201b"
+    fill="#0c3d49"
     transform="translate(4 9) scale(.15)"
     d="M0 100V40A40 40 0 0 1 80 40A40 40 0 0 1 160 40V100H130V46A10 10 0 0 0 110 46V100H50V46A10 10 0 0 0 30 46V100Z"
   />

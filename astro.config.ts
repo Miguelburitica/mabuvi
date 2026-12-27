@@ -24,8 +24,6 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
-  // Only GitHub Pages serves the site from a subfolder
-  base: process.env.BASE_PATH ?? "/",
   integrations: [
     mdx(),
     sitemap({

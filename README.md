@@ -2,7 +2,7 @@
 
 El blog profesional de Miguel Buriticá: tecnología y desarrollo agéntico, temas de harness y diseño de pipelines de agentes.
 
-**[miguelburitica.github.io/mabuvi](https://miguelburitica.github.io/mabuvi/)**
+**[mabuvi.vercel.app](https://mabuvi.vercel.app/)**
 
 ## El diseño
 
@@ -19,7 +19,7 @@ Un post sin ninguna de esas etiquetas usa la primera sílaba.
 | Qué cambiar                          | Dónde                        |
 | :----------------------------------- | :--------------------------- |
 | Título, URL, redes y opciones        | `astro-paper.config.ts`      |
-| Temas                                | `src/topics.ts`              |
+| Temas y sus descripciones            | `src/topics.ts`              |
 | Colores                              | `src/styles/theme.css`       |
 | Colores de las imágenes al compartir | `src/utils/renderOgImage.ts` |
 | Letras del logo                      | `src/utils/glyphs.ts`        |
@@ -40,9 +40,7 @@ Copia `src/content/posts/_plantilla.md` con otro nombre, sin el guion bajo inici
 
 ## Publicación
 
-Cada push a `main` se publica solo en GitHub Pages (`.github/workflows/pages.yml`).
-
-El sitio también está listo para Vercel, sin configuración extra: al importar el repo usa `mabuvi.vercel.app` como dirección. Si lo pasas a Vercel, borra `pages.yml` para no tener dos copias en línea.
+Cada push a `main` se publica solo en Vercel.
 
 ## Créditos
 

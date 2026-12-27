@@ -33,80 +33,114 @@ const usedTags = new Set(
   sortedPosts.flatMap(({ data }) => slugifyAll(data.tags))
 );
 const homePath = getRelativeLocaleUrl(locale, "");
+const rssPath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
 ---
 
 <Layout>
   <Header />
   <main id="main-content" data-layout="index" data-home-path={homePath}>
     <h1 class="sr-only">{config.site.title}</h1>
-    <div class="grid sm:grid-cols-3">
+    {/* The three tiles fill the first screen, so the page never looks empty */}
+    <div
+      class="grid md:min-h-[clamp(28rem,calc(100svh-19rem),37rem)] md:grid-cols-3"
+    >
       {
-        topics.map(({ syllable, name, tag }) => (
-          <div class="topic">
-            <div
-              class={`topic-${syllable} tile flex items-end px-4 pt-5 pb-4 sm:px-8 sm:pt-16 sm:pb-8`}
-            >
-              <Lettering
-                text={syllable}
-                boxWidth={268}
-                class="w-[48vw] sm:w-full"
-              />
+        topics.map(({ syllable, name, tag, description }) => (
+          <section
+            class={`topic-${syllable} tile flex flex-col justify-between gap-8 px-4 py-5 sm:px-8 md:pt-7 md:pb-8`}
+          >
+            <div class="tile-text">
+              <h2 class="text-2xl leading-tight font-semibold tracking-tight lg:text-3xl">
+                {usedTags.has(tag) ? (
+                  <a
+                    href={getRelativeLocaleUrl(locale, `tags/${tag}/`)}
+                    class="underline-offset-4 hover:underline"
+                  >
+                    {name}
+                  </a>
+                ) : (
+                  name
+                )}
+              </h2>
+              <p class="mt-2 max-w-[24em] text-lg leading-snug lg:mt-3 lg:text-xl lg:leading-snug">
+                {description}
+              </p>
             </div>
-            <h2 class="border-border px-4 py-3.5 text-xl leading-tight font-semibold tracking-tight sm:border-b sm:px-8 sm:py-6 lg:text-2xl">
-              {usedTags.has(tag) ? (
-                <a
-                  href={getRelativeLocaleUrl(locale, `tags/${tag}/`)}
-                  class="underline-offset-4 hover:underline"
-                >
-                  {name}
-                </a>
-              ) : (
-                name
-              )}
-            </h2>
-          </div>
+            <Lettering
+              text={syllable}
+              boxWidth={268}
+              class="w-[56vw] md:w-full"
+            />
+          </section>
         ))
       }
     </div>
 
-    <div
-      class="grid gap-x-16 gap-y-8 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-3"
+    <section
+      aria-label={t.nav.about}
+      class="grid gap-y-6 py-12 md:grid-cols-3 md:py-16"
     >
-      <section aria-label={t.nav.about}>
-        <p class="text-lg leading-snug">
-          Soy Miguel Buriticá. Escribo sobre tecnología y desarrollo agéntico,
-          en español y a veces en inglés.
-        </p>
-        <div class="mt-4 flex items-center gap-4">
+      <p
+        class="px-4 text-3xl leading-[1.15] font-medium tracking-tight text-balance sm:px-8 md:col-span-2 lg:text-[2.75rem] lg:leading-[1.12]"
+      >
+        Soy Miguel Buriticá. Escribo sobre tecnología y desarrollo agéntico, en
+        español y a veces en inglés.
+      </p>
+      <div class="flex flex-col items-start gap-4 px-4 text-lg sm:px-8">
+        <LinkButton
+          href={getRelativeLocaleUrl(locale, "about")}
+          class="underline underline-offset-4"
+        >
+          {t.nav.about}
+          <IconArrowRight class="inline-block rtl:-rotate-180" />
+        </LinkButton>
+        <div class="flex items-center gap-4">
           {socials.length > 0 && <Socials />}
           <a
             target="_blank"
-            href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+            href={rssPath}
             class="hover:text-accent inline-flex items-center gap-1.5"
           >
             <IconRss width={20} height={20} class="rtl:-rotate-90" />
             RSS
           </a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="recent-posts" class="lg:col-span-2">
-        <h2 class="text-3xl leading-none font-semibold tracking-tight">
-          {t.nav.posts}
-        </h2>
-        <div class="mt-6">
-          {
-            homePosts.length > 0 ? (
-              <ul class="space-y-9">
-                {homePosts.map(data => (
-                  <Card variant="h3" {...data} />
-                ))}
-              </ul>
-            ) : (
+    <hr class="border-border mx-4 sm:mx-8" />
+
+    <section id="recent-posts" class="grid gap-y-6 pt-10 pb-16 md:grid-cols-3">
+      <h2
+        class="px-4 text-3xl leading-none font-semibold tracking-tight sm:px-8"
+      >
+        {t.nav.posts}
+      </h2>
+      <div class="px-4 sm:px-8 md:col-span-2">
+        {
+          homePosts.length > 0 ? (
+            <ul class="space-y-9">
+              {homePosts.map(data => (
+                <Card variant="h3" {...data} />
+              ))}
+            </ul>
+          ) : (
+            <div class="text-lg">
               <EmptyPosts />
-            )
-          }
-        </div>
+              <p class="mt-1">
+                Para no perdértelo,{" "}
+                <a
+                  href={rssPath}
+                  target="_blank"
+                  class="hover:text-accent underline underline-offset-4"
+                >
+                  suscríbete por RSS
+                </a>
+                .
+              </p>
+            </div>
+          )
+        }
         {
           sortedPosts.length > homePosts.length && (
             <LinkButton
@@ -118,8 +152,8 @@ const homePath = getRelativeLocaleUrl(locale, "");
             </LinkButton>
           )
         }
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
   <Footer />
 </Layout>
